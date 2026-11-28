@@ -1,0 +1,126 @@
+﻿@model CalculadoraWeb.Models.EstadoCalculadoraVM
+@{
+    ViewData["Title"] = "Calculadora MVC";
+}
+
+<style>
+    body {
+        background-color: #121417;
+        color: #373a3f;
+    }
+
+    .calc-card {
+        background-color: #1b1f24;
+        border: 1px solid #2d333b;
+        color: #1a1d20;
+    }
+
+    .calc-card .form-label {
+        color: #c9d1d9;
+    }
+
+    .calc-card .form-control,
+    .calc-card .form-select {
+        background-color: #0d1117;
+        border-color: #30363d;
+        color: #e6edf3;
+    }
+
+    .calc-card .form-control:focus,
+    .calc-card .form-select:focus {
+        background-color: #0d1117;
+        border-color: #58a6ff;
+        color: #e6edf3;
+        box-shadow: 0 0 0 0.2rem rgba(88, 166, 255, 0.25);
+    }
+
+    .calc-card .list-group-item {
+        background-color: #1b1f24;
+        border-color: #2d333b;
+        color: #e6edf3;
+    }
+
+    .calc-card .text-muted {
+        color: #8b949e !important;
+    }
+
+    .form-container {
+        background-color: #161b22 !important;
+        border: 1px solid #30363d;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    h2{
+        color: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .btn-primary
+    {
+        background-color: #373a3f;
+        border-color: #5e6369;
+    }
+</style>
+
+<div class="container mt-4" style="max-width: 600px; background-color: #121417;">
+    <h2 class="mb-3">Calculadora Web</h2>
+
+    <form asp-action="Calculo" method="post" class="card calc-card p-3 shadow-sm mb-3">
+        <div class="mb-3">
+            <label asp-for="Numero1" class="form-label">Número 1</label>
+            <input asp-for="Numero1" type="number" step="any" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Numero2" class="form-label">Número 2</label>
+            <input asp-for="Numero2" type="number" step="any" class="form-control" required />
+        </div> 
+
+        <div class="mb-3">
+            <label asp-for="Operacion" class="form-label">Operación</label>
+            <select asp-for="Operacion" class="form-select">
+                <option value="Suma">Suma (+)</option>
+                <option value="Resta">Resta (-)</option>
+                <option value="Multiplicación">Multiplicación (x)</option>
+                <option value="División">División (/)</option>
+            </select>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn btn-primary">Calcular</button>
+            <button type="submit" formaction="@Url.Action("Limpiar", "Home")" formnovalidate class="btn btn-primary">
+                AC
+            </button>
+            <a asp-action="GenerarCsv" class="btn btn-primary">Exportar a CSV</a>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="alert alert-danger">@Model.Error</div>
+    }
+    else if (!string.IsNullOrEmpty(Model.ResultadoTexto))
+    {
+        <div class="alert alert-info">
+            <strong>Resultado:</strong> @Model.ResultadoTexto
+        </div>
+    }
+
+    <div class="card p-3 shadow-sm">
+        <h5>Historial</h5>
+        @if (Model.historialOperaciones.Count == 0)
+        {
+            <p class="text-muted mb-0">No hay operaciones registradas.</p>
+        }
+        else
+        {
+            <ul class="list-group list-group-flush">
+                @foreach (var item in Model.historialOperaciones)
+                {
+                    <li class="list-group-item">@item</li>
+                }
+            </ul>
+        }
+    </div>
+</div>
